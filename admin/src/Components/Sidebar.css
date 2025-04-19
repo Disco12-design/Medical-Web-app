@@ -1,0 +1,56 @@
+.sidebar {
+    width: 140px; /* Set the width of the sidebar */
+    background-color:#004d00;/* Dark background color */
+    color: white; /* Text color */
+    height: calc(100vh - 150px); /* Full height minus navbar height */
+    position: fixed; /* Fixed position */
+    top: 150px; /* Align to the top of the navbar */
+    left: 0; /* Align to the left */
+    padding: 20px; /* Padding inside the sidebar */
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5); /* Shadow effect */
+    position:fixed;
+}
+
+.sidebar ul {
+    list-style-type: none; /* Remove default list styling */
+    padding: 0; /* Remove padding */
+    margin: 0; /* Remove margin */
+}
+
+.sidebar ul li {
+    margin: 20px 0; /* Space between items */
+}
+
+.sidebar ul li a {
+    display: flex; /* Use flexbox for alignment */
+    align-items: center; /* Center items vertically */
+    text-decoration: none; /* Remove underline from links */
+    color: white; /* Text color */
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+    padding: 10px; /* Padding for clickable area */
+    border-radius: 5px; /* Rounded corners */
+}
+
+.sidebar ul li a.active {
+    background-color: rgb(28, 35, 27); /* Background color for active link */
+    font-weight: bold; /* Make active link text bold */
+}
+
+.sidebar ul li a:hover {
+    background-color:#28a745; /* Change background on hover */
+}
+
+.nav-item {
+    display: flex; /* Use flexbox for alignment */
+    align-items: center; /* Center items vertically */
+}
+
+.nav-item img {
+    width: 24px; /* Set image width */
+    height: 24px; /* Set image height */
+    margin-right: 10px; /* Space between image and text */
+}
+
+.nav-item p {
+    margin: 0; /* Remove default margin from paragraph */
+}

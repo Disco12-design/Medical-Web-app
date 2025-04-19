@@ -1,0 +1,135 @@
+/* About.css */
+:root {
+  --color-light-green: #b3ffb3;
+  --color-medium-green: #80ff80;
+  --color-dark-green: #4dff4d;
+  --color-bright-green: #1aff1a;
+  --color-brightest-green: #00e600;
+  --color-green: #008000;
+  --color-darker-green: #004d00;
+  --color-darkest-green: #001a00;
+  --color-black: #000000;
+}
+
+.About {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background-color: #f9f9f9;
+    font-family: Arial, sans-serif;
+}
+  
+.About-us {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+  
+.About-us span {
+    color: #00e600; /* Highlight color */
+}
+  
+.About-content {
+    display: flex;
+    flex-direction: row; /* Align children in a row */
+    align-items: flex-start; /* Align items at the start */
+    gap: 20px; /* Space between the image and text */
+    max-width: 1000px; /* Limit the width of the content */
+}
+  
+.About-doctor img {
+    width: 400px; /* Set a max width for the image */
+    height: 550px;
+    border-radius: 10px; /* Rounded corners for the image */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+  
+.About-details {
+    max-width: 600px; /* Limit the width of the text */
+    line-height: 1.6; /* Improve readability */
+    color: #333; /* Darker text color for contrast */
+}
+  
+.About-details p {
+    margin: 15px 0; /* Spacing between paragraphs */
+}
+
+.About-column-table {
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    padding: 20px;
+    border: 1px solid #00e600; /* Optional: Add a border for better visibility */
+}
+
+.About-column-table:hover,
+.About-column-table:focus { /* Add focus state */
+    background-color: #b3ffb3; /* Change background color on hover or focus */
+    transform: scale(1.05); /* Slightly scale up the element */
+}
+  
+/* Responsive styles */
+@media (max-width: 900px) {
+    .About {
+        flex-direction: column; /* Stack image and text on smaller screens */
+        align-items: center;
+    }
+  
+    .About-us {
+        font-size: 1.5em;
+    }
+  
+    .About-content {
+        flex-direction: column; /* Stack image and text on small screens */
+        align-items: center; /* Center align */
+    }
+  
+    .About-doctor img {
+        max-width: 100%; /* Make image responsive */
+    }
+  
+    .About-details {
+        padding: 0 10px; /* Add padding on small screens */
+    }
+    .About-column-table:hover,
+.About-column-table:focus { /* Add focus state */
+    background-color: #b3ffb3; /* Change background color on hover or focus */
+    transform: scale(1.05); /* Slightly scale up the element */
+}
+  
+}
+  
+.About-vision {
+    padding: 20px;
+    background-color: #f9f9f9; /* Light background for contrast */
+    text-align: center; /* Center-align text */
+}
+
+.About-vision p {
+    font-size: 24px; /* Increase font size for emphasis */
+    margin-bottom: 20px; /* Space below the introductory text */
+}
+
+.About-vision span {
+    color: #1aff1a;  /* Highlighted text color */
+    font-weight: bold; /* Bold the highlighted text */
+}
+
+.About-column {
+    display: flex; /* Use flexbox to arrange columns */
+    justify-content: space-around; /* Space between columns */
+    flex-wrap: wrap; /* Allow wrapping for smaller screens */
+}
+
+.About-column-table {
+    flex: 1; /* Each column takes equal space */
+    min-width: 250px; /* Minimum width for responsiveness */
+    margin: 10px; /* Margin around each column */
+    padding: 20px; /* Padding inside each column */
+    background-color: #ffffff; /* White background for columns */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.About-column-table h1 {
+    font-size: 20;
+}

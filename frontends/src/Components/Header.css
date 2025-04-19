@@ -1,0 +1,142 @@
+:root {
+    --color-light-green: #b3ffb3;
+    --color-medium-green: #80ff80;
+    --color-dark-green: #4dff4d;
+    --color-bright-green: #1aff1a;
+    --color-brightest-green: #00e600;
+    --color-green: #008000;
+    --color-darker-green: #004d00;
+    --color-darkest-green: #001a00;
+    --color-black: #000000;
+}
+
+.section {
+    background-image: url('Images/About-1.jpg'); /* Replace with your image URL */
+    background-size: cover; /* Cover the entire section */
+    background-position: center; /* Center the image */
+    padding: 120px; /* Add some padding around the section */
+    color: #fff; /* Change text color to white for better visibility against the dark background */
+    position: relative; /* Position relative for the shadow effect */
+    overflow: hidden; /* Ensure shadow does not overflow the section */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Add box shadow to the section */
+}
+
+.section::before {
+    content: ''; /* Required for pseudo-element */
+    position: absolute; /* Position it absolutely */
+    top: 0; /* Align to the top */
+    left: 0; /* Align to the left */
+    right: 0; /* Align to the right */
+    bottom: 0; /* Align to the bottom */
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay with 50% opacity */
+    z-index: 1; /* Ensure it is below the text but above the background image */
+}
+
+.container {
+    max-width: 800px; /* Set a maximum width for the container */
+    margin: 0 auto; /* Center the container */
+    padding: 40px; /* Add padding inside the container */
+    position: relative; /* Position relative to stack on top of the overlay */
+    z-index: 2; /* Ensure content is above the overlay */
+}
+
+/* Other styles remain unchanged */
+
+.content-section {
+    text-align: center; /* Center align text within the content section */
+}
+
+.title h2 {
+    font-size: 2em; /* Adjust font size for the title */
+    margin-bottom: 20px; /* Add space below the title */
+    font-weight: bold;
+    color: #b3ffb3; /* Make title bold */
+}
+
+.content h2 {
+    font-size: 1.5em; 
+    color: #b3ffb3;
+    margin-bottom: 10px; /* Add space below the content heading */
+    font-weight: 600; /* Slightly bolder for emphasis */
+}
+
+.content p {
+    font-size: 1em; /* Adjust font size for the paragraph */
+    margin-bottom: 20px; /* Add space below the paragraph */
+    line-height: 1.6; 
+    color: #b3ffb3;
+}
+
+.button {
+    margin-top: 30px; /* Add space above the button */
+}
+
+.button button {
+    padding: 10px 20px; /* Add padding inside the button */
+    font-size: 1em; /* Adjust font size for the button */
+    cursor: pointer; /* Change cursor to pointer on hover */
+    border: none; /* Remove default border */
+    border-radius: 5px; /* Rounded button corners */
+    background: #337ab7; /* Button background color */
+    color: #fff; /* Button text color */
+    transition: background 0.3s ease; /* Smooth transition for background color */
+}
+
+.button button:hover {
+    background: #23527c; /* Darker shade on hover */
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .section {
+        padding: 60px 20px; /* Reduce padding for smaller screens */
+    }
+
+    .container {
+        padding: 20px; /* Reduce padding inside the container */
+    }
+
+    .title h2 {
+        font-size: 1.5em; /* Smaller font size for the title */
+    }
+
+    .content h2 {
+        font-size: 1.2em; /* Smaller font size for content heading */
+    }
+
+    .content p {
+        font-size: 0.9em; /* Smaller font size for paragraphs */
+    }
+
+    .button button {
+        padding: 8px 16px; /* Adjust button padding */
+        font-size: 0.9em; /* Smaller font size for the button */
+    }
+}
+
+@media (max-width: 480px) {
+    .section {
+        padding: 40px 10px; /* Further reduce padding for very small screens */
+    }
+
+    .container {
+        padding: 10px; /* Further reduce padding inside the container */
+    }
+
+    .title h2 {
+        font-size: 1.3em; /* Smaller font size for the title */
+    }
+
+    .content h2 {
+        font-size: 1.1em; /* Smaller font size for content heading */
+    }
+
+    .content p {
+        font-size: 0.85em; /* Smaller font size for paragraphs */
+    }
+
+    .button button {
+        padding: 6px 12px; /* Adjust button padding for smaller screens */
+        font-size: 0.85em; /* Smaller font size for the button */
+    }
+}

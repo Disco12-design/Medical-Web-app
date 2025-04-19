@@ -1,0 +1,109 @@
+/* Table styles */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-size: 0.9em;
+  min-width: 800px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.appointments-table thead tr {
+  background-color:  #28a745;
+  color: #ffffff;
+  text-align: left;
+}
+
+.appointments-table th,
+.appointments-table td {
+  padding: 12px 15px;
+}
+
+.appointments-table tbody tr {
+  border-bottom: 1px solid #dddddd;
+}
+
+.appointments-table tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+
+.appointments-table tbody tr:last-of-type {
+  border-bottom: 2px solid #009879;
+}
+
+/* Cell-specific styles */
+.user-info-cell, .doctor-info-cell {
+  padding: 8px 15px;
+}
+
+.user-info, .doctor-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar, .doctor-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-details, .doctor-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-value {
+  font-weight: 500;
+}
+
+.info-subvalue {
+  font-size: 0.8em;
+  color: #666;
+}
+
+/* Action button styles */
+.action-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8em;
+}
+
+.delete-btn {
+  background-color:rgb(120, 36, 36);
+  color: white;
+  
+}
+
+.delete-btn:hover{
+  background-color: #ff4444;
+
+}
+
+.delete-btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Loader and no appointments styles */
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.no-appointments {
+  text-align: center;
+  margin-top: 20px;
+  color: #666;
+}

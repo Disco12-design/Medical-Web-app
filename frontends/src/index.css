@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    font-family: "Montserrat", serif;
+}
+
+/* Example usage of colors */
+:root {
+    --color-light-green: #b3ffb3;
+    --color-medium-green: #80ff80;
+    --color-dark-green: #4dff4d;
+    --color-bright-green: #1aff1a;
+    --color-brightest-green: #00e600;
+    --color-green: #008000;
+    --color-darker-green: #004d00;
+    --color-darkest-green: #001a00;
+    --color-black: #000000;
+}

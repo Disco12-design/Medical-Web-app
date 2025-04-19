@@ -1,0 +1,164 @@
+/* General Styles */
+  .add-doctor-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 1rem;
+    border-radius: 8px;
+   
+  }
+  
+  .add-doctor-container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;s
+    color: #333;
+    font-size: 1.8rem;
+  }
+  
+  .add-doctor-container h2 span {
+    color:rgb(23, 239, 55);
+  }
+  .add-doctor-title {
+    font-size: 24px; /* Adjust the font size as needed */
+    font-weight: bold; /* Make the title bold */
+   /* Align text to the left */
+    margin-bottom: 40px; /* Add some space below the title */
+   
+  }
+  
+  .add-doctor-title span {
+    color:rgb(40, 215, 31); /* Change the color of the span text */
+  }
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  /* Image Upload */
+  .image-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .image-upload label {
+    cursor: pointer;
+    display: inline-block;
+  }
+  
+  .image-upload img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    margin-bottom: 0.5rem;
+    padding:10px;
+
+  }
+  .image-upload img:hover {
+  color:green;
+background-color:rgb(42, 244, 49);
+
+  }
+  
+  .image-upload input {
+    display: none;
+    margin-right:70px;
+  }
+  
+  /* Form Fields */
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .form-row > div {
+    flex: 1 1 calc(50% - 1rem);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .form-row > div label {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: #555;
+  }
+  
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+  }
+  
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color:rgb(132, 255, 136);
+  }
+  
+  textarea {
+    resize: vertical;
+  }
+  
+  /* Specialty Section */
+  .input-container {
+    position: relative;
+  }
+  
+  .input-container select {
+    width: 100%;
+  }
+  
+  /* Submit Button */
+  button[type="submit"] {
+    background-color: rgb(23, 239, 55);
+    color: #fff;
+    font-size: 1rem;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  button[type="submit"]:hover {
+    background-color:rgb(34, 103, 13);
+  }
+  
+  /* Textarea Field */
+  textarea {
+    width: 100%;
+    height: 100px;
+  }
+  
+  /* Media Queries for Responsiveness */
+  @media (max-width: 768px) {
+    .form-row {
+      flex-direction: column;
+    }
+  
+    .form-row > div {
+      flex: 1 1 100%;
+    }
+  
+    .add-doctor-container {
+      padding: 1rem;
+    }
+  
+    button[type="submit"] {
+      font-size: 0.9rem;
+      padding: 0.5rem;
+    }
+  }
+  

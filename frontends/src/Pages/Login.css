@@ -1,0 +1,94 @@
+/* Container for the form */
+.form-container {
+    width: 100%;
+    max-width: 350px; /* Set a max width for the form */
+    margin: 0 auto; /* Center the form */
+    padding: 20px;
+    border: 1px solid #ccc; /* Light gray border */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    background-color: #fff; /* White background */
+  }
+  
+  /* General form styling */
+  .form {
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+  }
+  
+  /* Form text styles */
+  .form-text {
+    text-align: center; /* Center the text */
+  }
+  
+  .form-text h2 {
+    margin: 10px 0; /* Space between headings */
+    font-size: 24px; /* Font size for main heading */
+    color: #333; /* Dark gray color for text */
+  }
+  
+  .form-text h3 {
+    margin: 5px 0; /* Space between subheadings */
+    font-size: 18px; /* Font size for subheading */
+    color: #555; /* Medium gray color for text */
+  }
+  
+  /* Input field styles */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 90%; /* Full width */
+    padding: 10px; /* Padding inside input */
+    margin: 10px 0; /* Space between inputs */
+    border: 1px solid #ccc; /* Light gray border */
+    border-radius: 4px; /* Rounded corners */
+    font-size: 16px; /* Font size for input text */
+  }
+  
+  /* Label styles */
+  label {
+    font-size: 14px; /* Font size for labels */
+    color: #333; /* Dark gray color for labels */
+    text-align: left; /* Align labels to the left */
+  }
+  
+  /* Button container styling */
+  .button {
+    margin-top: 20px; /* Space above the button */
+    text-align: center; /* Center align the button */
+  }
+  
+  /* Button styling */
+  .button button {
+    width: 100%; /* Full width button */
+    padding: 10px; /* Padding inside the button */
+    background-color: #007bff; /* Bootstrap primary color */
+    color: white; /* White text color */
+    border: none; /* No border */
+    border-radius: 4px; /* Rounded corners */
+    font-size: 16px; /* Font size for button text */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+  }
+  
+  .button button:hover {
+    background-color: #0056b3; /* Darker shade on hover */
+  }
+  
+  /* Text message styling */
+  .account-message {
+    margin-top: 10px; /* Space above the paragraph */
+    font-size: 14px; /* Font size for the text */
+    color: #555; /* Dark gray color for text */
+  }
+  
+  /* Link styling */
+  .link {
+    color: #007bff; /* Link color */
+    cursor: pointer; /* Pointer cursor */
+    text-decoration: underline; /* Underline for links */
+  }
+  
+  .link:hover {
+    color: #0056b3; /* Darker shade for hover effect */
+  }

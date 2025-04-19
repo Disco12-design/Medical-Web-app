@@ -1,0 +1,133 @@
+/* MyAppointments.css */
+
+/* CSS Variables for easier maintenance */
+:root {
+    --color-light-green: #b3ffb3;
+    --color-medium-green: #80ff80;
+    --color-dark-green: #4dff4d;
+    --color-bright-green: #1aff1a;
+    --color-brightest-green: #00e600;
+    --color-green: #008000;
+    --color-darker-green: #004d00;
+    --color-darkest-green: #001a00;
+    --color-black: #000000;
+  }
+  
+  /* General styling */
+  .appointment {
+    font-family: var(--font-family);
+    margin: 20px; /* Space around the appointment container */
+    padding: 20px; /* Padding inside the appointment container */
+  }
+  
+  .doctor-info {
+    text-align: center; /* Center text within this container */
+    margin-bottom: 30px; /* Increased space below the image */
+  }
+  
+  .doctor-info img {
+    display: block; /* Make the image a block element */
+    margin: 0 auto; /* Center the image horizontally */
+    width: 250px; 
+   height:150px;
+    border-radius:30% 70% 70% 30% / 30% 50% 50% 70%;
+    /* Adjust max width as needed */
+  }
+  
+  h2 {
+    color: #b3ffb3p;
+    line-spacing: 1.5;
+    margin-bottom: 15px; /* Space below the heading */
+  }
+  
+  /* Days grid layout */
+  .available-days .days-grid,
+  .available-times .times-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px; /* Increased gap between grid items */
+    margin-bottom: 20px; /* Space below the grid */
+  }
+  
+  .day, .time {
+    padding: 15px;
+    text-align: center;
+    background-color: #004d00;
+    border: 1px solid #1aff1a;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px; /* Space around each day/time */
+  }
+  
+  .day:hover, .time:hover {
+    background-color: #1aff1a;
+    transform: scale(1.05);
+  }
+  
+  .day.selected, .time.selected {
+    background-color: #b3ffb3;
+    color: white;
+  }
+  
+  .day:focus, .time:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 128, 0, 0.5); /* Update to rgba for correct syntax */
+  }
+  
+  /* Button styling */
+  button {
+    background-color: #008000; /* Your desired background color */
+    color: white; /* Your desired text color */
+    border: none; /* Remove border */
+    border-radius: 5px; /* Add border-radius */
+    padding: 10px 20px; /* Add padding */
+    cursor: pointer; /* Change cursor to pointer */
+    transition: background-color 0.3s ease;
+    margin: 10px 0; /* Add vertical margin for spacing around buttons */
+  }
+  
+  button:hover {
+    background-color: #b3ffb3; /* Darker green on hover */
+  }
+  
+  button:focus {
+    outline: none; /* Remove focus outline */
+  }
+  
+  /* Loading spinner */
+  .loading-spinner {
+    text-align: center;
+    margin-top: 20px;
+  }
+  
+  /* Success message */
+  .success-message {
+    color: #008000;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 600px) {
+    .appointment {
+      padding: 15px;
+      margin: 10px;
+    }
+  
+    .day, .time {
+      font-size: 0.9rem;
+      padding: 10px;
+      margin: 5px; /* Maintain margin in responsive design */
+    }
+  
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0; /* Maintain vertical margin in responsive design */
+    }
+  }

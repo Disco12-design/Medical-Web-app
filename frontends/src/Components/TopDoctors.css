@@ -1,0 +1,93 @@
+.TopDoctor {
+  padding: 20px; /* Add padding around the component */
+  background-color:  #004d00;  /* Light background color */
+}
+
+.DoctorBooking {
+  text-align: center; /* Center the text */
+  margin-bottom: 20px; /* Space below the booking section */
+}
+
+.DoctorBooking h1 {
+  font-size: 2em; /* Larger font size for the title */
+  color: black;/* Darker green text color */
+}
+
+.DoctorBooking p {
+  font-size: 1.2em; /* Slightly larger font size for description */
+  color: #b3ffb3; /* Medium gray text color */
+}
+
+.doctorList {
+  display: flex; /* Use flexbox for layout */
+  flex-wrap: wrap; /* Allow wrapping of items */
+  justify-content: center; /* Center items */
+}
+
+.doctors {
+  background-color:#ddd;  /* White background for doctor cards */
+  border: 1px solid  #b3ffb3; /* Light border */
+  border-radius: 8px; /* Rounded corners */
+  padding: 16px; /* Padding inside the card */
+  margin: 16px; /* Margin around the card */
+  text-align: center; /* Center text */
+  width: 200px; /* Fixed width for cards */
+  transition: transform 0.2s; /* Smooth hover effect */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.doctors:hover {
+  transform: scale(1.05); /* Scale up on hover */
+}
+
+.doctors img {
+  width: 100%; /* Make image responsive */
+  height: 200px; /* Fixed height for images */
+  object-fit: cover; /* Cover the area while maintaining aspect ratio */
+  border-radius: 8px; /* Rounded corners for images */
+}
+
+.available-container {
+  display: flex; /* Use flexbox for alignment */
+  align-items: center; /* Center items vertically */
+  justify-content: center; /* Center items horizontally */
+  margin: 8px 0; /* Margin around the container */
+}
+
+.available-container img {
+  width: 15px;
+  height: 15px;
+}
+
+.available-text {
+  margin: 0;
+  font-weight: bold; /* Make the text bold */
+  color: #008000; /* Change text color to a darker green */
+  font-size: 1em; /* Font size for availability text */
+}
+
+.unavailable-text{
+  color:red;
+  font-size: 1em;
+}
+.button {
+  text-align: center; /* Center the button */
+  margin-top: 20px; /* Space above the button */
+  
+}
+
+.button button {
+  padding: 10px 20px; /* Padding inside the button */
+  font-size: 1em; /* Font size for button text */
+  background-color:#004d00; /* Primary button color */
+  color: white; /* Text color */
+  border: none; /* No border */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.3s; /* Smooth background color transition */
+  
+}
+
+.button button:hover {
+  background-color: #004d00; /* Darker shade on hover */
+}

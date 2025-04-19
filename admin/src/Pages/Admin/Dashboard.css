@@ -1,0 +1,118 @@
+.dashboard {
+    padding: 20px;
+  }
+  
+  .dashboard h1 {
+    margin-bottom: 30px;
+    color:black;
+  }
+  
+  .stats-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  
+  .stat-card {
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    min-height: 180px;
+    position: relative; /* Needed for absolute positioning of child elements */
+  }
+  
+  .stat-card h3 {
+    font-size: 16px;
+    color:  #28a745;
+    margin-bottom: 30px;
+  }
+  
+  .stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color:rgb(18, 19, 20);
+    margin: 10px 0;
+  }
+  
+  /* Image positioning for top right corner */
+  .stat-card img {
+    width: 50px; /* Slightly smaller for top corner */
+    height: 50px;
+    object-fit: contain;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    opacity: 0.8;
+  }
+  
+  /* Optional hover effects */
+  .stat-card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .stat-card:hover img {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+// admin correct on top
+  
+.recent-appointments {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .recent-appointments h2 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
+  
+  .recent-appointments table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .recent-appointments th {
+    background-color:#004d00;
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+  }
+  
+  .recent-appointments td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ecf0f1;
+  }
+  
+  .recent-appointments tr:hover {
+    background-color: #f8f9fa;
+  }
+  
+  .star-btn {
+    background: transparent;
+    border: none; /* removes default border too */
+    padding: 0; /* removes default padding */
+  }
+  .star-btn:hover {
+    background: transparent;
+    border: none; /* removes default border too */
+    padding: 0; /* removes default padding */
+  }
+  .star-icon {
+    width: 24px;            /* Set appropriate size */
+    height: 24px;
+    display: block;         /* Remove extra space under image */
+  }
+  /* No Appointments Message */
+  .no-appointments {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 2rem;
+    font-style: italic;
+  }

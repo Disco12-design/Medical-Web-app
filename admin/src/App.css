@@ -1,0 +1,28 @@
+/* styles.css or App.css */
+.fixed-navbar {
+    position: fixed;
+    width:100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px; /* Adjust based on your navbar height */
+    background-color: #fff; /* Change as needed */
+    z-index: 1000; /* Ensure it stays on top */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional shadow for better visibility */
+}
+
+.fixed-sidebar {
+    position: fixed;
+    top: 60px; /* Adjust based on your navbar height */
+    left: 0;
+    width: 200px; /* Adjust based on your sidebar width */
+    height: calc(100% - 60px); /* Full height minus navbar */
+    background-color: #f4f4f4; /* Change as needed */
+    overflow-y: auto; /* Allow scrolling if content overflows */
+}
+
+.main-content {
+    margin-left: 200px; /* Adjust based on your sidebar width */
+    margin-top: 60px; /* Adjust based on your navbar height */
+    padding: 20px; /* Add padding for content */
+}

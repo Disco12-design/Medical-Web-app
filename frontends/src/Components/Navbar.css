@@ -1,0 +1,180 @@
+/* General Navbar styles */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #004d00; /* Dark background */
+  padding: 15px 30px; /* Padding around the navbar */
+  position: relative; /* For positioning dropdown */
+}
+
+/* Logo styles */
+.navbar-logo {
+  width: 180px; /* Default size for desktop */
+  cursor: pointer; /* Change cursor on hover */
+  transition: width 0.3s ease; /* Smooth transition for resizing */
+}
+
+/* Navbar links styles */
+/* Navbar Links Container */
+.navbar-links {
+  display: flex; /* Use flexbox for layout */
+  list-style: none; /* Remove default list styling */
+  margin: 0; /* Remove default margin */
+  padding: 0; /* Remove default padding */
+  gap: 30px;
+}
+
+/* Individual Navbar Link */
+.navbar-link {
+  text-decoration: none; /* Remove underline from links */
+  color: rgb(255, 255, 255); /* Light text color */
+  padding: 10px 15px; /* Padding around links */
+  margin: 0 45px; /* Horizontal margin for spacing */
+  border-radius: 5px; /* Rounded corners for a softer look */
+  transition: background-color 0.3s, color 0.3s; /* Transition for hover effect */
+  font-size: 20px;
+}
+
+.navbar-link:hover {
+  color: rgb(152, 242, 130);
+}
+
+/* Button styles */
+.navbar-button {
+  display: flex;
+  align-items: center;
+  position: relative; /* For positioning dropdown */
+}
+
+.create-account-button {
+  background-color: #28a745; /* Button color changed to green */
+  color: white; /* Text color */
+  border: none; /* Remove border */
+  padding: 10px 20px; /* Padding for button */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Change cursor on hover */
+  transition: background-color 0.3s; /* Transition for hover effect */
+}
+
+.create-account-button:hover {
+  background-color: #218838; /* Darker green on hover */
+}
+
+/* User profile styles */
+.user-profile {
+  display: flex;
+  align-items: center;
+  cursor: pointer; /* Change cursor on hover */
+}
+
+.profile-picture {
+  width: 100px;
+  height: 100px; /* Adjust size as needed */
+  border-radius: 50%; /* Circular profile picture */
+  object-fit: cover; /* Ensure image covers the space properly */
+}
+
+/* Dropdown menu styles */
+.profiles {
+  position: absolute; /* Positioning dropdown menu */
+  top: 60px; /* Adjust based on navbar height */
+  right: 0; /* Align to the right */
+  background-color: white; /* Background color for dropdown */
+  border: 1px solid #bdc3c7; /* Border for dropdown */
+  border-radius: 5px; /* Rounded corners */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  z-index: 1000; /* Ensure dropdown is on top */
+}
+
+.profiles p {
+  padding: 10px 15px; /* Padding for dropdown items */
+  margin: 0; /* Remove default margin */
+  cursor: pointer; /* Change cursor on hover */
+  color: #2c3e50; /* Dark text color */
+}
+
+.profiles p:hover {
+  background-color: #ecf0f1; /* Light background on hover */
+}
+
+/* Menu styles */
+.menu {
+  display: none; /* Hide menu icon on larger screens */
+  flex-direction: column; /* Stack menu icons vertically */
+  position: relative; /* Positioning for dropdown */
+}
+
+.menu-list img {
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+/* Responsive styles */
+@media (max-width: 48em) { /* Use em for better scaling */
+  .navbar {
+    flex-wrap: wrap;
+    padding: 1rem 2rem;
+    align-items: center;
+  }
+  
+  .navbar-logo {
+    width: 120px; /* Smaller logo on mobile */
+  }
+  
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #004d00;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+    padding: 1rem 0;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .navbar-links.show-menu {
+    display: flex;
+  }
+  
+  .navbar-link {
+    margin: 5px 0;
+    font-size: 18px;
+  }
+  
+  .menu {
+    display: flex;
+  }
+  
+  .profile-picture {
+    width: 70px;
+    height: 70px; /* Smaller profile picture on mobile */
+  }
+}
+
+/* Additional media query for very small devices */
+@media (max-width: 30em) {
+  .navbar-logo {
+    width: 100px; /* Even smaller logo on very small devices */
+  }
+  
+  .profile-picture {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Larger screens */
+@media (min-width: 48em) {
+  .navbar-links {
+    display: flex;
+  }
+  
+  .menu {
+    display: none;
+  }
+}

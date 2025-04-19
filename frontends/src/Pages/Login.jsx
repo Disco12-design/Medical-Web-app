@@ -1,0 +1,111 @@
+import React, { useContext, useEffect, useState } from 'react';
+import './Login.css'; // Make sure to import your CSS file
+import { AppContext } from '../Context/AppContent';
+import axios from 'axios';
+import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router-dom';
+
+const Login = () => {
+  const { backendUrl, token, setToken } = useContext(AppContext);
+  const [state, setState] = useState('Sign Up');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
+  const  navigate = useNavigate();
+
+  const onSubmitHandler = async (event) => {
+    event.preventDefault();
+
+    try {
+      const endpoint = state === 'Sign Up' ? '/api/user/register' : '/api/user/login';
+      const payload = state === 'Sign Up' ? { name, email, password } : { email, password };
+
+      const { data } = await axios.post(`${backendUrl}${endpoint}`, payload);
+
+      if (data.success) {
+        localStorage.setItem('token', data.token);
+        setToken(data.token);
+        toast.success(`${state} successful!`);
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+useEffect(()=> {
+  if (token) {
+    navigate('/')
+  }
+})
+  return (
+    <div className="form-container">
+      <form className="form" onSubmit={onSubmitHandler}>
+        <div className="form-text">
+          <h2>{state === 'Sign Up' ? 'Create Account' : 'Login'}</h2>
+          {state === 'Sign Up' ? (
+            <h3>Sign Up</h3>
+          ) : (
+            <h3>Please login to book appointment</h3>
+          )}
+          {state === 'Sign Up' && (
+            <div className="form-fullName">
+              <label htmlFor="name">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                onChange={(e) => setName(e.target.value)}
+                value={name}
+                required
+              />
+            </div>
+          )}
+          <div className="form-email">
+            <label htmlFor="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              onChange={(e) => setEmail(e.target.value)}
+              value={email}
+              required
+            />
+          </div>
+          <div className="form-password">
+            <label htmlFor="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              onChange={(e) => setPassword(e.target.value)}
+              value={password}
+              required
+            />
+          </div>
+          <div className="button">
+            <button type="submit">
+              {state === 'Sign Up' ? 'Create Account' : 'Login'}
+            </button>
+          </div>
+          <div className="account-message">
+            {state === 'Sign Up' ? (
+              <p>
+                Already have an account?{' '}
+                <span className="link" onClick={() => setState('Login')}>
+                  Login here
+                </span>
+              </p>
+            ) : (
+              <p>
+                Create a new account?{' '}
+                <span className="link" onClick={() => setState('Sign Up')}>
+                  click here
+                </span>
+              </p>
+            )}
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default Login;

@@ -1,0 +1,78 @@
+:root {
+  --color-light-green: #b3ffb3;
+  --color-medium-green: #80ff80;
+  --color-dark-green: #4dff4d;
+  --color-bright-green: #1aff1a;
+  --color-brightest-green: #00e600;
+  --color-green: #008000;
+  --color-darker-green: #004d00;
+  --color-darkest-green: #001a00;
+  --color-black: #000000;
+}
+
+.sociality {
+  padding: 20px;
+  background-color:white; /* Changed to light green */
+  font-family: Arial, sans-serif;
+}
+
+.special {
+  margin-bottom: 20px;
+}
+
+.special-doctor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.special-doctor p {
+  cursor: pointer;
+  padding: 10px 15px;
+  background-color: #1aff1a; /* Primary button color */
+  color: white;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.special-doctor p:hover {
+  background-color:#004d00;  /* Darker shade on hover */
+}
+
+.doctors-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.doctor-card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.doctor-card:hover {
+  transform: scale(1.05);
+}
+
+.doctor-card img {
+  width: 180px; /* Set a fixed width */
+  height: 150px; /* Set a fixed height */
+  object-fit: cover; /* This will ensure the image covers the area without distortion */
+  border-radius: 8px; /* Optional: to give rounded corners */
+}
+
+.doctor-card h2 {
+  font-size: 1.2em;
+  margin: 10px 0 5px;
+}
+
+.doctor-card p {
+  color: #555;
+  margin: 0;
+}

@@ -1,0 +1,56 @@
+/* Navbar.css */
+
+.Navbar {
+    display: flex;
+    width:100%;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f5f5f5; /* Light background for contrast */
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    position:fixed;
+  }
+  
+  .NavbarAdmin {
+    display: flex;
+    align-items: center;
+  }
+  
+  .NavbarAdmin img {
+    width: 150px; /* Adjust based on logo size */
+    height: 100px;
+    object-fit: cover;
+    margin-right: 10px;
+    border-radius: 50%; /* Circular logo */
+  }
+  
+  .NavbarAdmin p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333; /* Neutral text color */
+  }
+  .Navbar-button {
+    margin-right: 50px; /* Move the button 50px to the left */
+  }
+  
+  
+  .Navbar-button button {
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    background-color:rgb(32, 193, 32); /* Bright orange for contrast */
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .Navbar-button button:hover {
+    background-color:rgb(210, 55, 7); /* Slightly darker orange on hover */
+  }
+  
+  .Navbar-button button:active {
+    background-color: #d84315; /* Even darker for active state */
+  }
+  
