@@ -160,7 +160,7 @@ const Appointments = () => {
                 Date & Time: {appointment?.slotTime}, {appointment?.slotDate}
               </p>
               <p>
-                Day & Month: {formatYearMonth(appointment?.dayMonth)}
+                Month & Year: {formatYearMonth(appointment?.dayMonth)}
               </p>
             </div>
           ))

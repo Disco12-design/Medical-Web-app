@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import './Login.css'; // Make sure to import your CSS file
+import './Login.css';
 import { AppContext } from '../Context/AppContent';
 import axios from 'axios';
 import { toast } from 'react-toastify';
@@ -7,11 +7,12 @@ import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
   const { backendUrl, token, setToken } = useContext(AppContext);
-  const [state, setState] = useState('Sign Up');
+  const [state, setState] = useState('Login'); // Default to Login view
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
-  const  navigate = useNavigate();
+  const [justRegistered, setJustRegistered] = useState(false);
+  const navigate = useNavigate();
 
   const onSubmitHandler = async (event) => {
     event.preventDefault();
@@ -23,26 +24,44 @@ const Login = () => {
       const { data } = await axios.post(`${backendUrl}${endpoint}`, payload);
 
       if (data.success) {
-        localStorage.setItem('token', data.token);
-        setToken(data.token);
-        toast.success(`${state} successful!`);
+        if (state === 'Sign Up') {
+          // After successful registration
+          toast.success('Registration successful! Please login.');
+          setJustRegistered(true);
+          setState('Login'); // Switch to login form
+          setEmail(email); // Keep the email filled in
+          setPassword(''); // Clear password field
+        } else {
+          // After successful login
+          localStorage.setItem('token', data.token);
+          setToken(data.token);
+          toast.success('Login successful!');
+          navigate('/');
+        }
       } else {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || error.message);
     }
   };
-useEffect(()=> {
-  if (token) {
-    navigate('/')
-  }
-})
+
+  useEffect(() => {
+    if (token) {
+      navigate('/');
+    }
+  }, [token, navigate]);
+
   return (
     <div className="form-container">
       <form className="form" onSubmit={onSubmitHandler}>
         <div className="form-text">
           <h2>{state === 'Sign Up' ? 'Create Account' : 'Login'}</h2>
+          {justRegistered && state === 'Login' && (
+            <div className="success-message">
+              Registration successful! Please login with your credentials.
+            </div>
+          )}
           {state === 'Sign Up' ? (
             <h3>Sign Up</h3>
           ) : (
@@ -89,14 +108,20 @@ useEffect(()=> {
             {state === 'Sign Up' ? (
               <p>
                 Already have an account?{' '}
-                <span className="link" onClick={() => setState('Login')}>
+                <span className="link" onClick={() => {
+                  setState('Login');
+                  setJustRegistered(false);
+                }}>
                   Login here
                 </span>
               </p>
             ) : (
               <p>
                 Create a new account?{' '}
-                <span className="link" onClick={() => setState('Sign Up')}>
+                <span className="link" onClick={() => {
+                  setState('Sign Up');
+                  setJustRegistered(false);
+                }}>
                   click here
                 </span>
               </p>

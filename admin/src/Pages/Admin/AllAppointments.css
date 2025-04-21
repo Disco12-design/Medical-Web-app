@@ -107,3 +107,130 @@
   margin-top: 20px;
   color: #666;
 }
+
+/* Toast Notification Centering & Responsiveness */
+.Toastify__toast-container {
+  width: 100%;
+  max-width: 500px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.Toastify__toast {
+  border-radius: 8px;
+  padding: 16px 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  text-align: center; /* Center text for all devices */
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Minimum font sizes for all devices */
+.Toastify__toast-body {
+  font-size: 16px; /* Base size */
+  width: 100%;
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* Confirmation dialog specific styles */
+.toast-confirm-dialog p {
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.toast-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.toast-confirm-btn,
+.toast-cancel-btn {
+  min-width: 80px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+/* Mobile devices (less than iPad width) */
+@media (max-width: 767px) {
+  .Toastify__toast {
+    width: 90vw;
+    margin: 0 auto;
+    padding: 14px 16px;
+  }
+
+  .Toastify__toast-body {
+    font-size: 15px; /* Slightly smaller but still readable */
+  }
+
+  .toast-confirm-dialog p {
+    font-size: 15px;
+  }
+
+  .toast-buttons {
+    gap: 10px;
+  }
+
+  .toast-confirm-btn,
+  .toast-cancel-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* Larger devices (iPad and up) */
+@media (min-width: 768px) {
+  .Toastify__toast {
+    width: auto;
+    min-width: 400px;
+  }
+}
+
+/* Color schemes */
+.Toastify__toast--info {
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+.Toastify__toast--success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.Toastify__toast--error {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.toast-confirm-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+}
+
+.toast-confirm-btn:hover {
+  background-color: #c82333;
+}
+
+.toast-cancel-btn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+}
+
+.toast-cancel-btn:hover {
+  background-color: #5a6268;
+}
+
+/* Progress bar */
+.Toastify__progress-bar {
+  height: 3px;
+}

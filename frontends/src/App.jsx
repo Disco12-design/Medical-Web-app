@@ -29,9 +29,7 @@ const App = () => {
         <Route path='/my-appointments' element={<MyAppointments/>}></Route> 
         <Route path='/appointments' element={<Appointments/>}></Route>
         {/* <Route path='/appointment/:docId' element={<Appointment/>}></Route> */}
-      </Routes>
-      
-          
+      </Routes>     
     </div>
   )
 }

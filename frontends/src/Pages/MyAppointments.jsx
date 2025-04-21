@@ -62,39 +62,50 @@ const MyAppointments = () => {
 
   const handleBookAppointment = () => {
     if (!token) {
-      // If the user is not logged in, redirect to login page
       toast.warning("Please log in to book an appointment.");
       navigate("/login");
       return;
     }
 
-    if (selectedDay && selectedTime) {
-      const bookingData = {
-        userId: userData._id, // make sure this is dynamic
-        docId: doctor._id,
-        slotDate: selectedDay,
-        slotTime: selectedTime,
-        dayMonth: dayMonth
-      };
-
-      toast
-        .promise(handleBooking(bookingData), {
-          pending: "Processing your booking...",
-          success: "Booking successful! 🎉",
-          error: "Booking failed. Please try again.",
-        })
-        .then((response) => {
-          navigate("/appointments");
-        })
-        .catch((error) => {
-          console.error(
-            "Error making booking:",
-            error.response?.data || error.message
-          );
-        });
-    } else {
-      toast.warning("Please select a day and time.");
+    // Validate all required fields
+    if (!selectedDay) {
+      toast.warning("Please select a day for your appointment.");
+      return;
     }
+
+    if (!selectedTime) {
+      toast.warning("Please select a time for your appointment.");
+      return;
+    }
+
+    if (!dayMonth) {
+      toast.warning("Please select a month and year for your appointment.");
+      return;
+    }
+
+    const bookingData = {
+      userId: userData._id,
+      docId: doctor._id,
+      slotDate: selectedDay,
+      slotTime: selectedTime,
+      dayMonth: dayMonth
+    };
+
+    toast
+      .promise(handleBooking(bookingData), {
+        pending: "Processing your booking...",
+        success: "Booking successful! 🎉",
+        error: "Booking failed. Please try again.",
+      })
+      .then((response) => {
+        navigate("/appointments");
+      })
+      .catch((error) => {
+        console.error(
+          "Error making booking:",
+          error.response?.data || error.message
+        );
+      });
   };
 
   useEffect(() => {
@@ -162,7 +173,14 @@ const MyAppointments = () => {
 
         <div className="day-month">
           <label htmlFor="dayMonth">Month and year:</label>
-          <input value={dayMonth}  onChange={e => setDayMonth(e.target.value)} type="month" id="dayMonth" name="dayMonth" />
+          <input 
+            value={dayMonth}  
+            onChange={e => setDayMonth(e.target.value)} 
+            type="month" 
+            id="dayMonth" 
+            name="dayMonth" 
+            required
+          />
         </div>
 
         <button className="book-button" onClick={handleBookAppointment}>

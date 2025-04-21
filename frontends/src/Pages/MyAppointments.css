@@ -111,6 +111,59 @@
     font-weight: bold;
     margin-top: 20px;
   }
+  .day-month {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    width: fit-content; /* Makes container only as wide as its content */
+  }
+  
+  .day-month label {
+    color: var(--color-darker-green);
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem; /* Smaller label */
+  }
+  
+  .day-month input[type="month"] {
+    padding: 0.3rem 0.5rem; /* Reduced vertical padding */
+    border: 2px solid var(--color-medium-green);
+    border-radius: 4px;
+    background-color: var(--color-light-green);
+    color: var(--color-darkest-green);
+    font-size: 0.9rem; /* Smaller font size */
+    outline: none;
+    transition: all 0.3s ease;
+    width: 120px; /* Fixed smaller width */
+    height: 30px; /* Fixed height */
+  }
+  
+  .day-month input[type="month"]:focus {
+    border-color: var(--color-brightest-green);
+    box-shadow: 0 0 0 2px var(--color-bright-green);
+  }
+  
+  /* Calendar dropdown styling */
+  .day-month input[type="month"]::-webkit-calendar-picker-indicator {
+    filter: invert(30%) sepia(90%) saturate(1000%) hue-rotate(60deg) brightness(90%) contrast(80%);
+    padding: 0.1rem; /* Smaller icon padding */
+    width: 16px; /* Smaller icon */
+    height: 16px;
+  }
+  
+  .day-month input[type="month"]::-webkit-datetime-edit-text,
+  .day-month input[type="month"]::-webkit-datetime-edit-month-field,
+  .day-month input[type="month"]::-webkit-datetime-edit-year-field {
+    color: var(--color-darkest-green);
+    padding: 0 0.1rem; /* Less spacing between date parts */
+  }
+  
+  /* For Firefox */
+  .day-month input[type="month"]::-moz-calendar-picker-indicator {
+    filter: invert(30%) sepia(90%) saturate(1000%) hue-rotate(60deg) brightness(90%) contrast(80%);
+    width: 16px;
+    height: 16px;
+  }
   
   /* Responsive Design */
   @media (max-width: 600px) {

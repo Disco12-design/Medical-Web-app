@@ -116,13 +116,17 @@ const Navbar = () => {
                         Create Account
                     </button>
                 )}
-                {showList && token && (
-                    <div className="profiles profiles-responsive">
-                        <p onClick={() => navigate('my-profile')} aria-label="My Profile">My Profile</p>
-                        <p onClick={() => navigate('appointments')} aria-label="Appointments">Appointments</p>
-                        <p onClick={handleLogout} aria-label="Logout">Logout</p> 
-                    </div>
-                )}
+                <div className={`profiles ${showList ? 'show' : ''}`}>
+                    <p onClick={() => { navigate('my-profile'); setShowList(false); }} aria-label="My Profile">
+                        My Profile
+                    </p>
+                    <p onClick={() => { navigate('appointments'); setShowList(false); }} aria-label="Appointments">
+                        Appointments
+                    </p>
+                    <p onClick={handleLogout} aria-label="Logout" style={{ color: '#e74c3c' }}>
+                        Logout
+                    </p> 
+                </div>
                 <div className="menu">
                     <div className="menu-list">
                         <img 

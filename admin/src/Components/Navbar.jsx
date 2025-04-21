@@ -11,7 +11,7 @@ const Navbar = () => {
     if (aToken) {
       setAToken('');
       localStorage.removeItem('aToken');
-      navigate('/'); // Navigate to the home page after logout
+      navigate('/admin-dashboard'); // Navigate to the home page after logout
     }
   };
 

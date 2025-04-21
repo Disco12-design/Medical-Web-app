@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import './Banner.css';
 
 const Banner = () => {
+
   const navigate = useNavigate();
 
   const handleCreateAccount = () => {
