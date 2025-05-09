@@ -10,8 +10,10 @@ const AppContextProvider = (props) => {
   const [doctors, setDoctors] = useState([]);
   const [token,setToken] = useState(localStorage.getItem('token')?localStorage.getItem('token'):false);
   const [userData, setUserData] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   const getDoctorsData = async () => {
+    setIsLoading(true)
     try {
       const { data } = await axios.get(backendUrl + "/api/doctor/list");
       if (data.success) {
@@ -19,7 +21,10 @@ const AppContextProvider = (props) => {
       } else {
         toast.error(data.message);
       }
+      setIsLoading(false)
+      
     } catch (error) {
+      setIsLoading(false)
       console.error(error);
       toast.error(error.message);
     }
@@ -47,6 +52,7 @@ const AppContextProvider = (props) => {
   
   const value = {
     doctors,
+    isLoading,
     getDoctorsData,
     currencySymbol,
     token,

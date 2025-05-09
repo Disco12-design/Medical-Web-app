@@ -110,7 +110,7 @@ const Navbar = () => {
                 ) : (
                     <button 
                         className="create-account-button" 
-                        onClick={() => navigate('/Login')}
+                        onClick={() => navigate('/login')}
                         aria-label="Create Account"
                     >
                         Create Account

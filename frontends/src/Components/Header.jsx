@@ -6,7 +6,8 @@ const Header = () => {
   const navigate = useNavigate();
 
   const handleBookTodayClick = () => {
-    navigate('/doctors');
+
+    navigate("/doctors");
   };
 
   return (
