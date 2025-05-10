@@ -4,12 +4,16 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './Navbar.css';
 import { AppContext } from '../Context/AppContent';
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Avatar from '@mui/material/Avatar';
+import Skeleton from '@mui/material/Skeleton';
 
 const Navbar = () => {
     const navigate = useNavigate();
     const [showMenu, setShowMenu] = useState(false);
     const [showList, setShowList] = useState(false);
-    const { token, setToken, userData } = useContext(AppContext);
+    const { token, setToken, userData, loading } = useContext(AppContext); // Assuming you add loading to your context
 
     const logout = () => {
         setToken(false);
@@ -98,10 +102,15 @@ const Navbar = () => {
                 ))}
             </ul>
             <div className="navbar-button">
-                {token ? (
+                {loading ? (
+                    // Show skeleton while loading
+                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                        <Skeleton variant="circular" width={40} height={40} />
+                    </Box>
+                ) : token ? (
                     <div className="user-profile" onClick={toggleList} aria-label="User Profile">
                         <img 
-                            src={userData.image} 
+                            src={userData?.image || "Images/default.png"} 
                             alt="Profile" 
                             className="profile-picture" 
                             onError={(e) => e.target.src = "Images/default.png"}

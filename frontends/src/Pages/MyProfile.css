@@ -1,91 +1,323 @@
+:root {
+  --color-light-green: #b3ffb3;
+  --color-medium-green: #80ff80;
+  --color-dark-green: #4dff4d;
+  --color-bright-green: #1aff1a;
+  --color-brightest-green: #00e600;
+  --color-green: #008000;
+  --color-darker-green: #004d00;
+  --color-darkest-green: #001a00;
+  --color-black: #000000;
+  --button-padding: 0.7rem 1.5rem;
+  --button-font-size: 0.95rem;
+}
+
+/* Main Container */
 .profile-container {
-    max-width: 400px;
-    margin: auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    background-color: #f9f9f9;
-    text-align: center;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* Image Container */
-.profile-img-wrapper {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 15px;
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-light-green);
 }
 
-.profile-img {
-    width: 50%;  /* Adjust width to make the image smaller */
-    height: auto; /* Maintains aspect ratio */
-    border-radius:40%;
-    border: 2px solid #ccc;
+.profile-header h2 {
+  font-size: 1.8rem;
+  color: var(--color-darkest-green);
+  margin: 0;
 }
 
-/* Form Styling */
-.profile-form {
-    display: flex;
-    flex-direction: column;
+/* Profile Content Layout */
+.profile-content {
+  display: flex;
+  gap: 3rem;
 }
 
-.input-field,
-.select-field {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 16px;
-   
+.avatar-section {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.file-input {
-    margin: 10px 0;
-}
-
-/* Profile Info */
 .profile-details {
-    text-align: center;
+  flex: 1;
+}
+
+/* Avatar Styles */
+.avatar-wrapper {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 3px solid var(--color-light-green);
+  transition: all 0.3s ease;
+}
+
+.avatar-wrapper.editable {
+  cursor: pointer;
+}
+
+.avatar-wrapper.editable:hover {
+  border-color: var(--color-bright-green);
+  transform: scale(1.02);
+}
+
+.avatar-wrapper.editable:hover .avatar-edit-hint {
+  opacity: 1;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-edit-hint {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  text-align: center;
+  padding: 8px;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.avatar-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--color-light-green);
+  color: var(--color-darker-green);
+}
+
+.hidden-input {
+  display: none;
+}
+
+/* Profile Form Styles */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-group label {
+  font-size: 0.95rem;
+  color: var(--color-darker-green);
+  font-weight: 500;
+}
+
+.form-input, .form-select {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-light-green);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border 0.2s ease;
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--color-bright-green);
+  box-shadow: 0 0 0 2px rgba(26, 255, 26, 0.2);
+}
+
+.form-input[disabled] {
+  background: #f9f9f9;
+  color: var(--color-darker-green);
+}
+
+/* Profile Info Styles */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
 }
 
 .profile-name {
-    color: #333;
+  font-size: 1.5rem;
+  color: var(--color-darkest-green);
+  margin: 0 0 1rem 0;
 }
 
-.profile-info {
-    font-size: 16px;
-    color: #555;
-    margin: 5px 0;
+.info-item {
+  display: flex;
+  gap: 1rem;
 }
 
-/* Edit Button */
-.edit-button {
+.info-label {
+  font-weight: 500;
+  color: var(--color-darker-green);
+  min-width: 120px;
+}
+
+.info-value {
+  color: var(--color-darkest-green);
+}
+
+/* Buttons */
+.edit-btn, .save-btn, .cancel-btn {
+  padding: var(--button-padding);
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-size: var(--button-font-size);
+  white-space: nowrap;
+}
+/* Ensure all text inputs have the same width */
+.profile-form input[type="text"],
+.profile-form input[type="email"],
+.profile-form input[type="tel"] {
+  width: 200%; /* Takes full width of its container */
+   /* Optional: Set a max-width to prevent overly wide inputs */
+  box-sizing: border-box; /* Ensures padding/border don't affect width */
+}
+
+/* If you want ALL inputs (including date/select) to match, use: */
+.profile-form .form-input {
+  width: 100%;
+  max-width: 550px;
+  box-sizing: border-box;
+}
+
+.edit-btn {
+  background: var(--color-green);
+  color: white;
+}
+
+.edit-btn:hover {
+  background: var(--color-darker-green);
+}
+
+.save-btn {
+  background: var(--color-brightest-green);
+  color: var(--color-darkest-green);
+}
+
+.save-btn:hover {
+  background: var(--color-bright-green);
+}
+
+.save-btn:disabled, .edit-btn:disabled, .cancel-btn:disabled {
+  background: var(--color-light-green);
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: var(--color-light-green);
+  color: var(--color-darker-green);
+}
+
+.cancel-btn:hover {
+  background: var(--color-medium-green);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Error Message */
+.error-message {
+  color: #e53935;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profile-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .avatar-section {
+    align-items: center;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .profile-form input[type="text"],
+.profile-form input[type="email"],
+.profile-form input[type="tel"] {
+  width: 100%; /* Takes full width of its container */
+   /* Optional: Set a max-width to prevent overly wide inputs */
+  box-sizing: border-box; /* Ensures padding/border don't affect width */
+}
+
+/* If you want ALL inputs (including date/select) to match, use: */
+.profile-form .form-input {
+  width: 100%;
+  max-width: 550px;
+  box-sizing: border-box;
+}
+}
+
+@media (max-width: 600px) {
+  :root {
+    --button-padding: 0.5rem 1rem;
+    --button-font-size: 0.85rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .edit-btn, 
+  .save-btn, 
+  .cancel-btn {
     width: 100%;
-    padding: 10px;
-    background-color: #004d00;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
+    text-align: center;
+  }
 
-.edit-button:hover {
-    background-color:rgba(167, 238, 149, 0.98);
-}
+  .profile-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
 
-.update-form img{
-    width:200px;
-    height:200px;
-    margin-left:10px;
-    border-radius:50%;
-}
-.input-field{
-    width:90%;
-}
-.select-field{
-    width:95%;
-
+  .profile-header .edit-btn {
+    align-self: stretch;
+  }
 }

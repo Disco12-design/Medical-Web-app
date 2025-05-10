@@ -1,35 +1,29 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import './Header.css';
+import { useNavigate } from "react-router-dom";
+import "./Banner.css";
 
-const Header = () => {
+const Banner = () => {
   const navigate = useNavigate();
 
-  const handleBookTodayClick = () => {
-    navigate("/doctors");
-  };
-
   return (
-    <div className="section">
-      <div className="container">
-        <div className="content-section">
-          <div className="title">
-            <h1>Book Today</h1>
-          </div>
-          <div className="content">
-            <h2>To our most trusted doctors</h2>
-            <p>
-              Expert Care – Highly qualified and experienced professionals,
-              dedicated to providing top-notch medical attention.
-            </p>
-            <div className="button">
-            <button onClick={handleBookTodayClick}>Book Today</button>
-            </div>
-          </div>
+    <div className="Banner">
+      <div className="left">
+        <h1>Book Appointments</h1>
+        <p>With 90+ Trusted Doctors</p>
+        <div className="button">
+          <button
+            className="create-account-button"
+            onClick={() => navigate("/login")}
+            aria-label="Create Account"
+          >
+            Create Account
+          </button>
         </div>
+      </div>
+      <div className="right">
+        <img src="Images/medical-team.png" alt="Medical Team" />
       </div>
     </div>
   );
 };
 
-export default Header;
+export default Banner;

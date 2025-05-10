@@ -8,51 +8,44 @@ const AppContextProvider = (props) => {
   const currencySymbol = "R";
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const [doctors, setDoctors] = useState([]);
-  const [token,setToken] = useState(localStorage.getItem('token')?localStorage.getItem('token'):false);
-  const [userData, setUserData] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const [token, setToken] = useState(localStorage.getItem('token') || false);
+  const [userData, setUserData] = useState(false);
+  const [loading, setLoading] = useState(false); // Changed from `isLoading` to `loading`
 
   const getDoctorsData = async () => {
-    setIsLoading(true)
+    setLoading(true);
     try {
       const { data } = await axios.get(backendUrl + "/api/doctor/list");
       if (data.success) {
         setDoctors(data.doctors);
       } else {
-        toast.error(data.message);
+        toast.error(data.message);z
       }
-      setIsLoading(false)
-      
+      setLoading(false);
     } catch (error) {
-      setIsLoading(false)
+      setLoading(false);
       console.error(error);
       toast.error(error.message);
     }
   };
 
-  // profile page 
-  const loadUserProfileData = async () =>{
-
+  const loadUserProfileData = async () => {
     try {
-
-     const {data} = await axios.get(backendUrl + '/api/user/get-profile', {headers:{token}})
-     if(data.success){
-      setUserData(data.userData)
-     }else{
-      toast.error(data.message)
-     }
-      
+      const { data } = await axios.get(backendUrl + '/api/user/get-profile', { headers: { token } });
+      if (data.success) {
+        setUserData(data.userData);
+      } else {
+        toast.error(data.message);
+      }
     } catch (error) {
       console.error(error);
       toast.error(error.message);
     }
-  }
-  
+  };
 
-  
   const value = {
     doctors,
-    isLoading,
+    loading, // Updated to `loading` (previously `isLoading`)
     getDoctorsData,
     currencySymbol,
     token,
@@ -70,12 +63,10 @@ const AppContextProvider = (props) => {
   useEffect(() => {
     if (token) {
       loadUserProfileData();
-      
-    }else{
-      setUserData(false)
+    } else {
+      setUserData(false);
     }
   }, [token]);
-
 
   return (
     <AppContext.Provider value={value}>

@@ -9,165 +9,233 @@ const MyProfile = () => {
     useContext(AppContext);
 
   const [isEdit, setIsEdit] = useState(false);
-  const [image, setImage] = useState(null);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const updateUserProfileData = async () => {
+    setIsLoading(true);
     try {
       const { data } = await axios.put(
-        backendUrl + "/api/user/update-profile",
+        `${backendUrl}/api/user/update-profile`,
         userData,
         { headers: { token } }
       );
 
       if (data.success) {
-        toast.success(data.message);
+        toast.success("Profile updated successfully!");
         await loadUserProfileData();
         setIsEdit(false);
-        setImage(null);
       } else {
         toast.error(data.message);
       }
     } catch (error) {
       console.error(error);
-      toast.error(error.message);
+      toast.error("Failed to update profile. Please try again.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  const handleChange = (e) => {
-    const { name, value, type, files } = e.target;
-    const fileSizeLimit = 4 * 1024 * 1024; // 4MB limit
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
 
-    if (type === "file") {
-      const selectedFile = files[0];
-      if (selectedFile) {
-        if (selectedFile.size > fileSizeLimit) {
-          setError("File size exceeds the 4MB limit.");
-          setImage(null);
-          return;
-        }
-        setError("");
+    // Validation
+    const validTypes = ["image/jpeg", "image/png", "image/gif"];
+    const fileSizeLimit = 4 * 1024 * 1024; // 4MB
 
-        // Convert image to Base64 and store it as a preview
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const base64Image = reader.result; // Keep full Base64 string
-          setImage(base64Image);
-          setUserData((prev) => ({
-            ...prev,
-            image: base64Image, // Update image field
-            imagePreview: base64Image, // Store preview image
-          }));
-        };
-        reader.readAsDataURL(selectedFile);
-      }
-    } else {
-      setUserData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
+    if (!validTypes.includes(file.type)) {
+      setError("Only JPG, PNG or GIF images are allowed");
+      return;
     }
+
+    if (file.size > fileSizeLimit) {
+      setError("Image must be smaller than 4MB");
+      return;
+    }
+
+    setError("");
+
+    // Create preview
+    const reader = new FileReader();
+    reader.onloadstart = () => setIsLoading(true);
+    reader.onload = (event) => {
+      setUserData(prev => ({
+        ...prev,
+        image: event.target.result,
+        imagePreview: event.target.result
+      }));
+      setIsLoading(false);
+    };
+    reader.onerror = () => {
+      setError("Error loading image");
+      setIsLoading(false);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setUserData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const triggerFileInput = () => {
+    document.getElementById('profile-image-upload').click();
   };
 
   return (
-    userData && (
-      <div className="profile-container">
-        {isEdit ? (
-          <label htmlFor="image">
-            <div className="update-form">
-              <img
-                src={userData.imagePreview || userData.image}
-                alt="Profile"
-              />
-            </div>
-            <input
-              type="file"
-              id="image"
-              hidden
-              onChange={handleChange}
-              accept="image/*"
-            />
-          </label>
-        ) : (
-          <img
-            src={userData.image}
-            alt={userData.name}
-            className="profile-img"
-          />
-        )}
-        {error && <p className="error-message">{error}</p>}
-        {isEdit ? (
-          <div className="profile-form">
-            <input
-              type="text"
-              name="name"
-              value={userData.name}
-              onChange={handleChange}
-              placeholder="Name"
-              className="input-field"
-            />
-            <input
-              type="file"
-              name="image"
-              accept="image/*"
-              onChange={handleChange}
-              className="file-input"
-            />
-            <input
-              type="text"
-              name="phone"
-              value={userData.phone}
-              onChange={handleChange}
-              placeholder="Phone"
-              className="input-field"
-            />
-            <input
-              type="text"
-              name="email"
-              value={userData.email}
-              onChange={handleChange}
-              placeholder="Email"
-              className="input-field"
-            />
-            <select
-              name="gender"
-              value={userData.gender}
-              onChange={handleChange}
-              className="select-field"
-            >
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
-            </select>
-            <input
-              type="date"
-              name="dob"
-              value={userData.dob || ""}
-              onChange={handleChange}
-              className="input-field"
-            />
+    <div className="profile-container">
+      {userData && (
+        <>
+          <div className="profile-header">
+            <h2>My Profile</h2>
+            {!isEdit && (
+              <button 
+                className="edit-btn"
+                onClick={() => setIsEdit(true)}
+              >
+                Edit Profile
+              </button>
+            )}
           </div>
-        ) : (
-          <div className="profile-details">
-            <h2 className="profile-name">{userData.name}</h2>
-            <p className="profile-info">Phone: {userData.phone}</p>
-            <p className="profile-info">Email: {userData.email}</p>
-            <p className="profile-info">Gender: {userData.gender}</p>
-            <p className="profile-info">Date of Birth: {userData.dob}</p>
-          </div>
-        )}
 
-        {isEdit ? (
-          <button className="save-profile" onClick={updateUserProfileData}>
-            Save Information
-          </button>
-        ) : (
-          <button className="save-profile" onClick={() => setIsEdit(true)}>
-            Edit
-          </button>
-        )}
-      </div>
-    )
+          <div className="profile-content">
+            <div className="avatar-section">
+              <div 
+                className={`avatar-wrapper ${isEdit ? 'editable' : ''}`}
+                onClick={isEdit ? triggerFileInput : null}
+              >
+                {isLoading ? (
+                  <div className="avatar-loading">Loading...</div>
+                ) : (
+                  <img
+                    src={userData.imagePreview || userData.image}
+                    alt="Profile"
+                    className="avatar-image"
+                  />
+                )}
+                {isEdit && <div className="avatar-edit-hint">Click to change photo</div>}
+                <input
+                  type="file"
+                  id="profile-image-upload"
+                  onChange={handleImageChange}
+                  accept="image/*"
+                  className="hidden-input"
+                />
+              </div>
+              {error && <div className="error-message">{error}</div>}
+            </div>
+
+            <div className="profile-details">
+              {isEdit ? (
+                <form className="profile-form">
+                  <div className="form-group">
+                    <label>Full Name</label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={userData.name}
+                      onChange={handleInputChange}
+                      className="form-input"
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label>Email</label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={userData.email}
+                      onChange={handleInputChange}
+                      className="form-input"
+                      
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label>Phone Number</label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={userData.phone}
+                      onChange={handleInputChange}
+                      className="form-input"
+                    />
+                  </div>
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label>Gender</label>
+                      <select
+                        name="gender"
+                        value={userData.gender}
+                        onChange={handleInputChange}
+                        className="form-select"
+                      >
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+
+                    <div className="form-group">
+                      <label>Date of Birth</label>
+                      <input
+                        type="date"
+                        name="dob"
+                        value={userData.dob || ""}
+                        onChange={handleInputChange}
+                        className="form-input"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-actions">
+                    <button
+                      type="button"
+                      className="cancel-btn"
+                      onClick={() => setIsEdit(false)}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      className="save-btn"
+                      onClick={updateUserProfileData}
+                      disabled={isLoading}
+                    >
+                      {isLoading ? 'Saving...' : 'Save Changes'}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="profile-info">
+                  <h3 className="profile-name">{userData.name}</h3>
+                  <div className="info-item">
+                    <span className="info-label">Email:</span>
+                    <span className="info-value">{userData.email}</span>
+                  </div>
+                  <div className="info-item">
+                    <span className="info-label">Phone:</span>
+                    <span className="info-value">{userData.phone || 'Not provided'}</span>
+                  </div>
+                  <div className="info-item">
+                    <span className="info-label">Gender:</span>
+                    <span className="info-value">{userData.gender || 'Not specified'}</span>
+                  </div>
+                  <div className="info-item">
+                    <span className="info-label">Date of Birth:</span>
+                    <span className="info-value">
+                      {userData.dob || 'Not specified'}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+    </div>
   );
 };
 
