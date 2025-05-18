@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import  { useContext, useState } from 'react';
 import './Login.css';
 import { AdminContext } from '../Context/AdminContext';
 import axios from 'axios';
@@ -9,7 +9,6 @@ const Login = () => {
   const { setAToken, backendUrl } = useContext(AdminContext);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [name, setName] = useState('');
 
   const navigate = useNavigate();
 
@@ -17,7 +16,7 @@ const Login = () => {
     event.preventDefault();
   
     try {
-      const response = await axios.post(`${backendUrl}/api/admin/login`, { email, password,name });
+      const response = await axios.post(`${backendUrl}/api/admin/login`, { email, password });
       console.log(response);
       if (response.data.message === "Login successful") {
         setAToken(response.data.token);
@@ -69,17 +68,7 @@ const Login = () => {
               onChange={(e) => setPassword(e.target.value)} 
             />
           </div>
-          <div>
-            <input 
-              type="name" 
-              id="name" 
-              name="name" 
-              required 
-              placeholder="Name" 
-              value={name} 
-              onChange={(e) => setName(e.target.value)} 
-            />
-          </div>
+         
           <button type="submit">Login</button>
         </form> 
       </div>
