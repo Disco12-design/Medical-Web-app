@@ -11,7 +11,8 @@
 
 .specialty-buttons button {
   padding: 0.5rem 1rem;
-  background-color:   #004d00;
+  background-color: #004d00;
+  color: white;
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -34,28 +35,82 @@
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s;
-  cursor: pointer;
 }
 
 .doctor-card:hover {
   transform: translateY(-5px);
-  background-color:rgb(152, 242, 130);
+  background-color: rgb(152, 242, 130);
+}
+
+.doctor-card.unavailable {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.doctor-card.unavailable:hover {
+  transform: none;
+  background-color: white;
+}
+
+.image-container {
+  position: relative;
+  cursor: pointer;
+}
+
+.image-container.unavailable {
+  cursor: default;
 }
 
 .doctor-card img {
   width: 100%;
   height: 200px;
   object-fit: cover;
+  display: block;
 }
 
-.doctor-card h2 {
-  margin: 1rem 1rem 0.5rem;
+.unavailable-image {
+  filter: brightness(70%);
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.doctor-info {
+  padding: 1rem;
+}
+
+.doctor-info h3 {
+  margin: 0 0 0.5rem;
   font-size: 1.2rem;
 }
 
-.doctor-card p {
-  margin: 0 1rem 1rem;
+.doctor-info p {
+  margin: 0 0 1rem;
   color: #666;
+}
+
+.availability {
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  display: inline-block;
+}
+
+.available {
+  background-color: #e6f7e6;
+  color: #004d00;
+  cursor: pointer;
+}
+
+.unavailable {
+  background-color: #ffe6e6;
+  color: #990000;
 }
 
 .doctor-card-skeleton {

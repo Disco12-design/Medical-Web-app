@@ -12,7 +12,7 @@ const Banner = () => {
         <div className="button">
           <button
             className="create-account-button"
-            onClick={() => navigate("/login")}
+            onClick={() => navigate('/login')}
             aria-label="Create Account"
           >
             Create Account

@@ -38,6 +38,10 @@
   border-radius: 5px; /* Rounded corners */
   cursor: pointer; /* Pointer cursor on hover */
   transition: background-color 0.3s; /* Smooth transition */
+
+  /* Added to ensure it's clickable and above other elements */
+  position: relative;
+  z-index: 10;
 }
 
 .button button:hover {
@@ -55,6 +59,7 @@
   max-width: 100%; /* Responsive image */
   height: auto; /* Maintain aspect ratio */
 }
+
 @media (max-width: 768px) {
   .Banner {
     flex-direction: column;
@@ -70,4 +75,3 @@
     height: auto;
   }
 }
-

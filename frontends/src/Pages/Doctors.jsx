@@ -11,13 +11,12 @@ const Doctors = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate loading delay
     const timer = setTimeout(() => {
-      setFilteredDoctors(doctors); // Set all doctors after loading
+      setFilteredDoctors(doctors);
       setLoading(false);
     }, 1500);
     return () => clearTimeout(timer);
-  }, [doctors]); // Add doctors to dependency array
+  }, [doctors]);
 
   const handleSpecialtyClick = (specialty) => {
     setLoading(true);
@@ -26,14 +25,16 @@ const Doctors = () => {
         const filtered = doctors.filter((doctor) => doctor.specialty === specialty);
         setFilteredDoctors(filtered);
       } else {
-        setFilteredDoctors(doctors); // Show all doctors when no specialty selected
+        setFilteredDoctors(doctors);
       }
       setLoading(false);
     }, 800);
   };
 
   const handleDoctorClick = (doctor) => {
-    navigate(`/my-appointments`, { state: doctor });
+    if (doctor.available) {
+      navigate(`/my-appointments`, { state: doctor });
+    }
   };
 
   return (
@@ -52,7 +53,6 @@ const Doctors = () => {
         
         <div className="doctors-grid">
           {loading ? (
-            // Skeleton loading state
             Array.from({ length: 6 }).map((_, index) => (
               <div className="doctor-card-skeleton" key={index}>
                 <Skeleton variant="rectangular" width="100%" height={200} />
@@ -61,17 +61,37 @@ const Doctors = () => {
               </div>
             ))
           ) : filteredDoctors.length > 0 ? (
-            // Actual doctor cards
             filteredDoctors.map((doctor) => (
               <div
-                className="doctor-card"
+                className={`doctor-card ${!doctor.available ? 'unavailable' : ''}`}
                 key={doctor._id}
-                onClick={() => handleDoctorClick(doctor)}
               >
-                <img src={doctor.image} alt={doctor.name} />
+                <div 
+                  className="image-container"
+                  onClick={() => doctor.available && handleDoctorClick(doctor)}
+                >
+                  <img 
+                    src={doctor.image} 
+                    alt={doctor.name} 
+                    className={!doctor.available ? 'unavailable-image' : ''}
+                  />
+                  {!doctor.available && <div className="image-overlay"></div>}
+                </div>
                 <div className="doctor-info">
                   <h3>{doctor.name}</h3>
                   <p>{doctor.specialty}</p>
+                  {doctor.available ? (
+                    <div 
+                      className="availability available"
+                      onClick={() => handleDoctorClick(doctor)}
+                    >
+                      <span>Available</span>
+                    </div>
+                  ) : (
+                    <div className="availability unavailable">
+                      <span>Currently Unavailable</span>
+                    </div>
+                  )}
                 </div>
               </div>
             ))

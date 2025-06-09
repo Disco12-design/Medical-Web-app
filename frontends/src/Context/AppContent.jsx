@@ -19,7 +19,7 @@ const AppContextProvider = (props) => {
       if (data.success) {
         setDoctors(data.doctors);
       } else {
-        toast.error(data.message);z
+        toast.error(data.message);
       }
       setLoading(false);
     } catch (error) {

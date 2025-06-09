@@ -7,11 +7,12 @@ import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
   const { backendUrl, token, setToken } = useContext(AppContext);
-  const [state, setState] = useState('Login'); // Default to Login view
+  const [state, setState] = useState('Login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [justRegistered, setJustRegistered] = useState(false);
+  const [showPassword, setShowPassword] = useState(false); // ✅ New state for toggling password
   const navigate = useNavigate();
 
   const onSubmitHandler = async (event) => {
@@ -25,14 +26,12 @@ const Login = () => {
 
       if (data.success) {
         if (state === 'Sign Up') {
-          // After successful registration
           toast.success('Registration successful! Please login.');
           setJustRegistered(true);
-          setState('Login'); // Switch to login form
-          setEmail(email); // Keep the email filled in
-          setPassword(''); // Clear password field
+          setState('Login');
+          setEmail(email);
+          setPassword('');
         } else {
-          // After successful login
           localStorage.setItem('token', data.token);
           setToken(data.token);
           toast.success('Login successful!');
@@ -92,12 +91,21 @@ const Login = () => {
           <div className="form-password">
             <label htmlFor="password">Password</label>
             <input
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               id="password"
               onChange={(e) => setPassword(e.target.value)}
               value={password}
               required
             />
+            <div className="toggle-password">
+              <input
+                type="checkbox"
+                id="showPassword"
+                checked={showPassword}
+                onChange={() => setShowPassword(!showPassword)}
+              />
+              <label htmlFor="showPassword">Show Password</label>
+            </div>
           </div>
           <div className="button">
             <button type="submit">
@@ -108,20 +116,26 @@ const Login = () => {
             {state === 'Sign Up' ? (
               <p>
                 Already have an account?{' '}
-                <span className="link" onClick={() => {
-                  setState('Login');
-                  setJustRegistered(false);
-                }}>
+                <span
+                  className="link"
+                  onClick={() => {
+                    setState('Login');
+                    setJustRegistered(false);
+                  }}
+                >
                   Login here
                 </span>
               </p>
             ) : (
               <p>
                 Create a new account?{' '}
-                <span className="link" onClick={() => {
-                  setState('Sign Up');
-                  setJustRegistered(false);
-                }}>
+                <span
+                  className="link"
+                  onClick={() => {
+                    setState('Sign Up');
+                    setJustRegistered(false);
+                  }}
+                >
                   click here
                 </span>
               </p>

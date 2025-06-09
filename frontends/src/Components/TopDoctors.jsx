@@ -2,7 +2,7 @@ import React, { useContext, useState, useEffect } from "react";
 import "./TopDoctors.css";
 import { useNavigate } from "react-router-dom";
 import { AppContext } from "../Context/AppContent";
-import { Grid, Box, Skeleton } from "@mui/material";
+import { Box, Skeleton } from "@mui/material";
 
 const TopDoctors = () => {
   const navigate = useNavigate();
@@ -19,6 +19,9 @@ const TopDoctors = () => {
   const handleDoctorClick = (specialty) => {
     navigate(`/doctors/${specialty}`);
   };
+
+  // Get only the first 4 doctors
+  const topDoctors = doctors.slice(0, 4);
 
   const SkeletonLoader = () => (
     <div className="doctorList">
@@ -46,32 +49,35 @@ const TopDoctors = () => {
       ) : (
         <>
           <div className="doctorList">
-            {doctors.map((doctor) => (
+            {topDoctors.map((doctor) => (
               <div
-                className="doctors"
+                className={`doctors ${!doctor.available ? 'unavailable-doctor' : ''}`}
                 key={doctor._id}
                 onClick={() => handleDoctorClick(doctor.specialty)}
               >
-                <img 
-                  src={doctor.image} 
-                  alt={doctor.name}
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = '/default-doctor.png';
-                  }}
-                />
+                <div className={`doctor-image-container ${!doctor.available ? 'unavailable' : ''}`}>
+                  <img 
+                    src={doctor.image} 
+                    alt={doctor.name}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = '/default-doctor.png';
+                    }}
+                  />
+                </div>
+                <h2>{doctor.name}</h2>
+                <p className="specialty">{doctor.specialty}</p>
                 {doctor.available ? (
                   <div className="available-container">
-                    <h1 className="available-text">Available</h1>
                     <img src="Images/approved.png" alt="approved" />
+                    <p className="available-text">Available</p>
                   </div>
                 ) : (
                   <div className="unavailable-container">
-                    <h1 className="unavailable-text">Unavailable</h1>
+                    <img src="Images/unavailable.png" alt="unavailable" />
+                    <p className="unavailable-text">Unavailable</p>
                   </div>
                 )}
-                <h2>{doctor.name}</h2>
-                <p>{doctor.specialty}</p>
               </div>
             ))}
           </div>
@@ -82,7 +88,7 @@ const TopDoctors = () => {
                 window.scrollTo(0, 0);
               }}
             >
-              more
+              View More Doctors
             </button>
           </div>
         </>

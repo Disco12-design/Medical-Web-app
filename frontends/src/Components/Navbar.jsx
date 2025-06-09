@@ -4,9 +4,7 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './Navbar.css';
 import { AppContext } from '../Context/AppContent';
-import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
-import Avatar from '@mui/material/Avatar';
 import Skeleton from '@mui/material/Skeleton';
 
 const Navbar = () => {
