@@ -10,25 +10,23 @@ const Doctors = () => {
   const [filteredDoctors, setFilteredDoctors] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Filter doctors whenever doctors data changes
   useEffect(() => {
-    const timer = setTimeout(() => {
+    if (doctors && doctors.length > 0) {
       setFilteredDoctors(doctors);
       setLoading(false);
-    }, 1500);
-    return () => clearTimeout(timer);
+    } else {
+      setLoading(true);
+    }
   }, [doctors]);
 
   const handleSpecialtyClick = (specialty) => {
-    setLoading(true);
-    setTimeout(() => {
-      if (specialty) {
-        const filtered = doctors.filter((doctor) => doctor.specialty === specialty);
-        setFilteredDoctors(filtered);
-      } else {
-        setFilteredDoctors(doctors);
-      }
-      setLoading(false);
-    }, 800);
+    if (specialty) {
+      const filtered = doctors.filter((doctor) => doctor.specialty === specialty);
+      setFilteredDoctors(filtered);
+    } else {
+      setFilteredDoctors(doctors);
+    }
   };
 
   const handleDoctorClick = (doctor) => {
@@ -71,9 +69,13 @@ const Doctors = () => {
                   onClick={() => doctor.available && handleDoctorClick(doctor)}
                 >
                   <img 
-                    src={doctor.image} 
+                    src={doctor.image || '/default-doctor.png'} 
                     alt={doctor.name} 
                     className={!doctor.available ? 'unavailable-image' : ''}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = '/default-doctor.png';
+                    }}
                   />
                   {!doctor.available && <div className="image-overlay"></div>}
                 </div>
@@ -81,10 +83,7 @@ const Doctors = () => {
                   <h3>{doctor.name}</h3>
                   <p>{doctor.specialty}</p>
                   {doctor.available ? (
-                    <div 
-                      className="availability available"
-                      onClick={() => handleDoctorClick(doctor)}
-                    >
+                    <div className="availability available" onClick={() => handleDoctorClick(doctor)}>
                       <span>Available</span>
                     </div>
                   ) : (
