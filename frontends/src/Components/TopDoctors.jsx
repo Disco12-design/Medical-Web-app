@@ -10,29 +10,31 @@ const TopDoctors = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    // Show skeleton only while doctors are not loaded
+    if (doctors && doctors.length > 0) {
       setLoading(false);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
+    }
+  }, [doctors]);
 
   const handleDoctorClick = (specialty) => {
     navigate(`/doctors/${specialty}`);
   };
 
-  // Get only the first 4 doctors
-  const topDoctors = doctors.slice(0, 4);
+  // Get only the first 4 doctors safely
+  const topDoctors = doctors?.slice(0, 4) || [];
 
   const SkeletonLoader = () => (
     <div className="doctorList">
       {Array.from(new Array(4)).map((_, index) => (
-        <Box key={index} sx={{ width: 210, margin: 2 }}>
-          <Skeleton variant="rectangular" width={210} height={118} />
+        <div className="doctors" key={index}>
+          <div className="doctor-image-container">
+            <Skeleton variant="rectangular" width="100%" height={118} />
+          </div>
           <Box sx={{ pt: 1 }}>
-            <Skeleton width="100%" />
+            <Skeleton width="80%" />
             <Skeleton width="60%" />
           </Box>
-        </Box>
+        </div>
       ))}
     </div>
   );

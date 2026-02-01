@@ -45,7 +45,7 @@ const AppContextProvider = (props) => {
 
   const value = {
     doctors,
-    loading, // Updated to `loading` (previously `isLoading`)
+    loading, 
     getDoctorsData,
     currencySymbol,
     token,

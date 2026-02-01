@@ -156,7 +156,7 @@ const bookAppointment = async (req, res) => {
       docId,
       userData,
       docData,
-      amount: docData.fees,
+      fees: docData.fees,
       slotTime,
       slotDate,
       dayMonth,
